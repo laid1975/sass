@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مشروع مدرسة</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>نظام إدارة المدرسة</h1>
+        <p>مشروع ويب بسيط لإدارة بيانات الطلاب والإحصائيات الأساسية.</p>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span id="studentsCount">0</span>
+          <small>إجمالي الطلاب</small>
+        </div>
+        <div>
+          <span id="classroomsCount">0</span>
+          <small>عدد الصفوف</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>إضافة طالب</h2>
+        <form id="studentForm">
+          <label>
+            اسم الطالب
+            <input type="text" id="studentName" required placeholder="مثال: أحمد علي" />
+          </label>
+          <label>
+            الصف
+            <select id="studentClass" required>
+              <option value="">اختر الصف</option>
+              <option>الأول</option>
+              <option>الثاني</option>
+              <option>الثالث</option>
+              <option>الرابع</option>
+              <option>الخامس</option>
+              <option>السادس</option>
+            </select>
+          </label>
+          <label>
+            الدرجة
+            <input type="number" id="studentGrade" min="0" max="100" required placeholder="0 - 100" />
+          </label>
+          <button type="submit">حفظ الطالب</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>الطلاب المسجلون</h2>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الصف..." />
+          <button id="resetBtn" type="button">إعادة تعيين</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>الصف</th>
+              <th>الدرجة</th>
+              <th>التقدير</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card full">
+        <h2>ملخص الصفوف</h2>
+        <ul id="classSummary"></ul>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td class="name"></td>
+        <td class="classroom"></td>
+        <td class="grade"></td>
+        <td class="rating"></td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
