@@ -3,77 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مشروع مدرسة</title>
+    <title>مشروع مدرسة | الواجهة الأمامية</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero">
       <div>
-        <h1>نظام إدارة المدرسة</h1>
-        <p>مشروع ويب بسيط لإدارة بيانات الطلاب والإحصائيات الأساسية.</p>
+        <p class="eyebrow">School Front-End Demo</p>
+        <h1>لوحة إدارة المدرسة</h1>
+        <p>واجهة أمامية حديثة لإدارة الطلاب، البحث، والإحصائيات بشكل فوري.</p>
       </div>
       <div class="hero-stats">
-        <div>
+        <article>
           <span id="studentsCount">0</span>
           <small>إجمالي الطلاب</small>
-        </div>
-        <div>
+        </article>
+        <article>
           <span id="classroomsCount">0</span>
-          <small>عدد الصفوف</small>
-        </div>
+          <small>الصفوف النشطة</small>
+        </article>
+        <article>
+          <span id="averageGrade">0</span>
+          <small>متوسط الدرجات</small>
+        </article>
       </div>
     </header>
 
-    <main class="grid">
+    <main class="layout">
       <section class="card">
-        <h2>إضافة طالب</h2>
-        <form id="studentForm">
-          <label>
-            اسم الطالب
-            <input type="text" id="studentName" required placeholder="مثال: أحمد علي" />
-          </label>
-          <label>
-            الصف
-            <select id="studentClass" required>
-              <option value="">اختر الصف</option>
-              <option>الأول</option>
-              <option>الثاني</option>
-              <option>الثالث</option>
-              <option>الرابع</option>
-              <option>الخامس</option>
-              <option>السادس</option>
-            </select>
-          </label>
-          <label>
-            الدرجة
-            <input type="number" id="studentGrade" min="0" max="100" required placeholder="0 - 100" />
-          </label>
-          <button type="submit">حفظ الطالب</button>
+        <div class="section-head">
+          <h2>إضافة طالب</h2>
+          <p>أدخل بيانات الطالب ثم اضغط حفظ.</p>
+        </div>
+
+        <form id="studentForm" novalidate>
+          <label for="studentName">اسم الطالب</label>
+          <input type="text" id="studentName" required minlength="3" placeholder="مثال: أحمد علي" />
+
+          <label for="studentClass">الصف</label>
+          <select id="studentClass" required>
+            <option value="">اختر الصف</option>
+            <option>الأول</option>
+            <option>الثاني</option>
+            <option>الثالث</option>
+            <option>الرابع</option>
+            <option>الخامس</option>
+            <option>السادس</option>
+          </select>
+
+          <label for="studentGrade">الدرجة (0 - 100)</label>
+          <input type="number" id="studentGrade" min="0" max="100" required placeholder="مثال: 88" />
+
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit">حفظ الطالب</button>
+            <button id="clearFormBtn" type="button" class="ghost">تفريغ الحقول</button>
+          </div>
         </form>
       </section>
 
-      <section class="card">
-        <h2>الطلاب المسجلون</h2>
+      <section class="card wide">
+        <div class="section-head">
+          <h2>الطلاب المسجلون</h2>
+          <p>ابحث، رتّب، أو احذف الطلاب مباشرة.</p>
+        </div>
+
         <div class="toolbar">
           <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الصف..." />
-          <button id="resetBtn" type="button">إعادة تعيين</button>
+          <select id="sortSelect" aria-label="ترتيب الطلاب">
+            <option value="newest">الأحدث</option>
+            <option value="name">الاسم (أ-ي)</option>
+            <option value="gradeDesc">الدرجة (من الأعلى)</option>
+            <option value="gradeAsc">الدرجة (من الأقل)</option>
+          </select>
+          <button id="resetBtn" type="button" class="ghost">إعادة ضبط</button>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>الاسم</th>
-              <th>الصف</th>
-              <th>الدرجة</th>
-              <th>التقدير</th>
-            </tr>
-          </thead>
-          <tbody id="studentsTableBody"></tbody>
-        </table>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الصف</th>
+                <th>الدرجة</th>
+                <th>التقدير</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="empty" hidden>لا توجد نتائج مطابقة للبحث الحالي.</p>
       </section>
 
-      <section class="card full">
-        <h2>ملخص الصفوف</h2>
-        <ul id="classSummary"></ul>
+      <section class="card wide">
+        <div class="section-head">
+          <h2>ملخص الصفوف</h2>
+          <p>يعرض عدد الطلاب ومتوسط الدرجات لكل صف.</p>
+        </div>
+        <ul id="classSummary" class="summary-list"></ul>
       </section>
     </main>
 
@@ -83,6 +112,9 @@
         <td class="classroom"></td>
         <td class="grade"></td>
         <td class="rating"></td>
+        <td>
+          <button type="button" class="danger delete-btn">حذف</button>
+        </td>
       </tr>
     </template>
 
